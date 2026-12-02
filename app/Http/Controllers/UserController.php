@@ -21,10 +21,20 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        \Log::info(
+            'User registration attempt',
+            $request->only([
+                'name',
+                'email',
+            ])
+        );
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
+        ]);
+        \Log::info('User created successfully', [
+            'user_id' => $user->id,
         ]);
 
         return redirect('/users');
